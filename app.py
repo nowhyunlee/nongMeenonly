@@ -137,8 +137,8 @@ elif st.session_state.step == 5:
 elif st.session_state.step == 6:
     st.markdown("<h2 class='title-text'>🎬 Encore</h2>", unsafe_allow_html=True)
     
-    # ⚠️ อย่าลืมนำลิงก์คลิปวิดีโอของคุณมาใส่ตรงตัวแปรนี้ (ต้องเป็นลิงก์ไฟล์ .mp4)
-    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/805564644.391194.mp4" 
+    # ลิงก์คลิปวิดีโอของคุณหนาว
+    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/fornongmeen.mp4" 
     
     html_code = f"""
     <div style="font-family: 'Kanit', sans-serif; text-align: center; color: #333;">
@@ -149,9 +149,16 @@ elif st.session_state.step == 6:
                 <source src="{video_url}" type="video/mp4">
                 เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
             </video>
+            
+            <!-- เพิ่มปุ่มกดไปต่อด้วยตัวเอง ป้องกันระบบไม่เด้งอัตโนมัติ -->
+            <div style="margin-top: 15px;">
+                <button id="manualNextBtn" style="padding: 10px 20px; font-size: 16px; background-color: #FFC0CB; color: #333; border: none; border-radius: 10px; cursor: pointer; font-family: 'Kanit', sans-serif;">
+                    ถ้าดูคลิปจบแล้ว กดตรงนี้เพื่อไปต่อได้เลยนะคะ ✨
+                </button>
+            </div>
         </div>
         
-        <!-- ส่วนที่ 2: ความหมายของดอกไม้ (ซ่อนไว้จนกว่าวิดีโอจะจบ) -->
+        <!-- ส่วนที่ 2: ความหมายของดอกไม้ (ซ่อนไว้จนกว่าจะกดปุ่มหรือวิดีโอจบ) -->
         <div id="flowerContent" style="display: none; margin-top: 20px; text-align: left; padding: 20px; background-color: #fff0f5; border-radius: 15px;">
             <p style="font-size: 18px; font-weight: 500;">แอบซุ่มปลูกดอกไม้พวกนี้มา จริง ๆ น้องมีนรู้อยู่แล้วว่าเค้าปลูกให้ แต่เด็ก ๆ ยังไม่โตเลยช่วยปลูกด้วยกันต่อหน่อยนะคะ🪴✨</p>
             
@@ -201,11 +208,19 @@ elif st.session_state.step == 6:
         const proposalContent = document.getElementById("proposalContent");
         const nextBtn = document.getElementById("nextBtn");
         const noBtn = document.getElementById("noBtn");
+        const manualNextBtn = document.getElementById("manualNextBtn");
 
-        // เมื่อวิดีโอเล่นจบ ให้โชว์ดอกไม้
-        video.onended = function() {{
+        // ฟังก์ชันสำหรับเปิดหน้าดอกไม้
+        function showFlowers() {{
             flowerContent.style.display = "block";
-        }};
+            manualNextBtn.style.display = "none"; // ซ่อนปุ่มไปต่อเมื่อกดแล้ว
+        }}
+
+        // เมื่อวิดีโอเล่นจบ ให้โชว์ดอกไม้อัตโนมัติ (ถ้าเบราว์เซอร์รองรับ)
+        video.onended = showFlowers;
+        
+        // หรือถ้าไม่เด้ง ให้กดปุ่มไปต่อเอง
+        manualNextBtn.onclick = showFlowers;
 
         // เมื่อกดปุ่มไปดูความลับ ซ่อนอันเก่า โชว์อันใหม่
         nextBtn.onclick = function() {{
@@ -223,4 +238,5 @@ elif st.session_state.step == 6:
     </script>
     """
     
-    components.html(html_code, height=800)
+    # ปรับความสูง iframe เผื่อพื้นที่ให้ปุ่มและเนื้อหาด้านล่าง
+    components.html(html_code, height=900)
