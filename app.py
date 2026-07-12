@@ -138,7 +138,7 @@ elif st.session_state.step == 6:
     st.markdown("<h2 class='title-text'>🎬 Encore</h2>", unsafe_allow_html=True)
     
     # ลิงก์คลิปวิดีโอของคุณหนาว
-    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/805564644.391194.mp4" 
+    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/fornongmeen.mp4" 
     
     html_code = f"""
     <!-- โหลดฟอนต์ Kanit สำหรับหน้าต่างพิเศษนี้โดยเฉพาะ -->
