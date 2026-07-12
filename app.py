@@ -69,7 +69,7 @@ elif st.session_state.step == 2:
             st.success("ถูกต้อง! คุณคือ BRIIZE ตัวจริง 🎉")
             st.button("เข้าสู่ฮอลล์คอนเสิร์ต", on_click=next_step)
         else:
-            st.error("แหม... เป็น BRIIZE ตัวจริงหรือเปล่าเนี่ย ลองตอบใหม่ดูอีกทีนะ!")
+            st.error("ลองตอบใหม่ดูอีกทีนะ!")
 
 # ==========================================
 # ด่านที่ 3: Soundcheck
@@ -89,8 +89,8 @@ elif st.session_state.step == 3:
 # ด่านที่ 4: Lucky Fan
 # ==========================================
 elif st.session_state.step == 4:
-    st.markdown("<h2 class='title-text'>🎁 Lucky Fan (กล่องความทรงจำ)</h2>", unsafe_allow_html=True)
-    st.write("🎉 ยินดีด้วย! คุณคือ Lucky Fan ผู้โชคดีเพียงหนึ่งเดียวที่จะได้ขึ้นไปเจอศิลปินบนเวที!")
+    st.markdown("<h2 class='title-text'>🎁 Lucky แฟน (กล่องความทรงจำ)</h2>", unsafe_allow_html=True)
+    st.write("🎉 ยินดีด้วย! คุณคือ Lucky แฟน ผู้โชคดีเพียงหนึ่งเดียวที่จะได้ขึ้นไปเจอศิลปินบนเวที!")
     st.write("แต่ก่อนจะขึ้นไป ศิลปินมีคำถามอยากทดสอบว่าคุณจำเรื่องราวของเราได้ไหม")
 
     ans1 = st.text_input("1. สถานที่แรกที่ไปเจอคุณหนาวเมนวอนบิน เพื่อนในทวิตเตอร์คนนั้นของคุณคือที่ไหน?")
@@ -104,7 +104,7 @@ elif st.session_state.step == 4:
         check_2 = "toystory" in a2_check or "ทอยสตอรี่" in a2_check
         
         if check_1 and check_2:
-            st.success("เก่งมาก! ความทรงจำของเรายังชัดเจนเสมอ")
+            st.success("เก่งมากเลยค่ะ! ไปกันต่อนะ")
             st.button("เดินขึ้นเวที", on_click=next_step)
         else:
             st.error("อ๊ะ ยังไม่เป๊ะ ลองนึกดูดีๆ น้า (ใบ้: สถานที่เป็นห้างแถวอโศก ส่วนหนังเป็นแอนิเมชันของเล่น)")
@@ -138,7 +138,7 @@ elif st.session_state.step == 6:
     st.markdown("<h2 class='title-text'>🎬 Encore</h2>", unsafe_allow_html=True)
     
     # ⚠️ อย่าลืมนำลิงก์คลิปวิดีโอของคุณมาใส่ตรงตัวแปรนี้ (ต้องเป็นลิงก์ไฟล์ .mp4)
-    video_url = "https://www.w3schools.com/html/mov_bbb.mp4" 
+    video_url = "https://drive.google.com/file/d/1MHEY7kSkTueNrGwfqMU2VlgsfUznqGPN/view?usp=sharing" 
     
     html_code = f"""
     <div style="font-family: 'Kanit', sans-serif; text-align: center; color: #333;">
@@ -153,16 +153,16 @@ elif st.session_state.step == 6:
         
         <!-- ส่วนที่ 2: ความหมายของดอกไม้ (ซ่อนไว้จนกว่าวิดีโอจะจบ) -->
         <div id="flowerContent" style="display: none; margin-top: 20px; text-align: left; padding: 20px; background-color: #fff0f5; border-radius: 15px;">
-            <p style="font-size: 18px; font-weight: 500;">แอบซุ่มปลูกดอกไม้พวกนี้มาพักใหญ่เลย ตั้งใจเอามามอบให้น้องมีนโดยเฉพาะเลยนะ! 🪴✨</p>
+            <p style="font-size: 18px; font-weight: 500;">แอบซุ่มปลูกดอกไม้พวกนี้มา จริง ๆ น้องมีนรู้อยู่แล้วว่าเค้าปลูกให้ แต่เด็ก ๆ ยังไม่โตเลยช่วยปลูกด้วยกันต่อหน่อยนะคะ🪴✨</p>
             
             <p style="font-size: 16px;">🍀 <b>โคลเวอร์ (Clover): ตัวแทนของความโชคดี</b><br>
-            เค้าว่ากันว่าเจอโคลเวอร์ 4 แฉกแล้วจะโชคดี แต่เค้าว่าเค้าโชคดีกว่าตั้งเยอะ ที่ได้มารู้จักกับน้องมีน!</p>
+            เค้าว่ากันว่าเจอโคลเวอร์ 4 แฉกแล้วจะโชคดี แต่เค้าว่าเค้าโชคดีกว่าตั้งเยอะ ที่ได้มารู้จักกับน้องมีน</p>
             
             <p style="font-size: 16px;">🤍 <b>ยิปโซฟิลล่า (Gypsophila): ตัวแทนของความจริงใจ</b><br>
             ดอกจิ๋ว ๆ น่ารักปุ๊กปิ๊กเหมือนน้องมีนเลย เป็นความสดใสที่เข้ามาทำให้ทุกวันของเค้ามีแต่รอยยิ้ม</p>
             
             <p style="font-size: 16px;">🌻 <b>ทานตะวัน (Sunflower): ตัวแทนของความมั่นคง</b><br>
-            ทานตะวันมองแค่พระอาทิตย์ฉันใด เค้าก็มองแค่น้องมีนฉันนั้น! (แอบเขินนะเนี่ย) จะคอยเป็นกำลังใจและเป็นความอบอุ่นให้เสมอนะ</p>
+            ทานตะวันมองแค่พระอาทิตย์ เหมือนที่เค้าก็มองแค่น้องมีน จะคอยเป็นกำลังใจ ความสบายใจ และเป็นความอบอุ่นให้น้องมีนเสมอเลยนะคะ</p>
             
             <div style="text-align: center; margin-top: 30px;">
                 <button id="nextBtn" style="padding: 10px 20px; font-size: 18px; background-color: #FF69B4; color: white; border: none; border-radius: 10px; cursor: pointer; font-family: 'Kanit', sans-serif;">
@@ -174,14 +174,14 @@ elif st.session_state.step == 6:
         <!-- ส่วนที่ 3: ขอเป็นแฟน (ซ่อนไว้จนกว่าจะกดปุ่มไปต่อ) -->
         <div id="proposalContent" style="display: none; margin-top: 30px;">
             <p style="font-size: 18px; line-height: 1.6;">
-                ตั้งแต่วันที่ 6 เดือน 6 ที่เราเริ่มคุยกัน ขอบคุณที่เข้ามาเป็นความสดใส และเป็นความสบายใจให้เค้าในทุก ๆ วันเลยนะ<br><br>
-                มาถึงตรงนี้... เค้าไม่อยากเป็นแค่ 'เพื่อนในทวิตเตอร์' หรือ 'คุณหนาวเมนวอนบิน' ของน้องมีนแล้วล่ะ...
+                ตั้งแต่วันที่ 6 เดือน 6 ที่เราเริ่มคุยกัน จนถึงวันนี้เค้ามีความสุขมาก ๆ เลย น้องมีนเป็นคนที่น่ารักทั้งหน้าตาและนิสัยมาโดยตลอด เค้าตกหลุมรักในสิ่งที่น้องมีนเป็นทั้งความใจดี เข้าใจ และหลาย ๆ อย่างที่เราเข้ากันได้ดีมาก<br><br>
+                มาถึงตรงนี้เค้าเคยบอกอะไรน้องมีนไปเยอะมาก ๆ และเค้าหวังว่าน้องมีนจะได้รับความรักและทุก ๆ อย่างที่เค้าตั้งใจทำให้ไปทั้งหมดเลยนะคะ ไม่ว่ายังไงเค้าจะคอยอยู่ข้างน้องมีนเสมอนะคะ แต่คงไม่ใช่แบบเพื่อนแล้วค่ะ
             </p>
             <br>
-            <h2 style="color: #FF69B4; font-size: 32px;">ขยับสถานะมาเป็นแฟนกันนะ? 💖</h2>
+            <h2 style="color: #FF69B4; font-size: 32px;">เป็นแฟนกันนะคะ</h2>
             
             <div style="position: relative; height: 150px; margin-top: 30px;">
-                <button onclick="alert('เย้! ดีใจที่สุดเลย 🎉 ฝากเนื้อฝากตัวด้วยนะคุณแฟน')" 
+                <button onclick="alert('เย้🎉 ฝากเนื้อฝากตัวด้วยนะคุณแฟน')" 
                         style="padding: 15px 40px; font-size: 22px; background-color: #4CAF50; color: white; border: none; border-radius: 12px; cursor: pointer; font-family: 'Kanit', sans-serif;">
                     ตกลง
                 </button>
