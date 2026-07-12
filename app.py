@@ -138,10 +138,18 @@ elif st.session_state.step == 6:
     st.markdown("<h2 class='title-text'>🎬 Encore</h2>", unsafe_allow_html=True)
     
     # ลิงก์คลิปวิดีโอของคุณหนาว
-    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/fornongmeen.mp4" 
+    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/805564644.391194.mp4" 
     
     html_code = f"""
-    <div style="font-family: 'Kanit', sans-serif; text-align: center; color: #333;">
+    <!-- โหลดฟอนต์ Kanit สำหรับหน้าต่างพิเศษนี้โดยเฉพาะ -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+        * {{
+            font-family: 'Kanit', sans-serif !important;
+        }}
+    </style>
+
+    <div style="text-align: center; color: #333;">
         
         <!-- ส่วนที่ 1: วิดีโอ -->
         <div id="videoContainer">
@@ -152,7 +160,7 @@ elif st.session_state.step == 6:
             
             <!-- เพิ่มปุ่มกดไปต่อด้วยตัวเอง ป้องกันระบบไม่เด้งอัตโนมัติ -->
             <div style="margin-top: 15px;">
-                <button id="manualNextBtn" style="padding: 10px 20px; font-size: 16px; background-color: #FFC0CB; color: #333; border: none; border-radius: 10px; cursor: pointer; font-family: 'Kanit', sans-serif;">
+                <button id="manualNextBtn" style="padding: 10px 20px; font-size: 16px; background-color: #FFC0CB; color: #333; border: none; border-radius: 10px; cursor: pointer;">
                     ถ้าดูคลิปจบแล้ว กดตรงนี้เพื่อไปต่อได้เลยนะคะ ✨
                 </button>
             </div>
@@ -172,7 +180,7 @@ elif st.session_state.step == 6:
             ทานตะวันมองแค่พระอาทิตย์ เหมือนที่เค้าก็มองแค่น้องมีน จะคอยเป็นกำลังใจ ความสบายใจ และเป็นความอบอุ่นให้น้องมีนเสมอเลยนะคะ</p>
             
             <div style="text-align: center; margin-top: 30px;">
-                <button id="nextBtn" style="padding: 10px 20px; font-size: 18px; background-color: #FF69B4; color: white; border: none; border-radius: 10px; cursor: pointer; font-family: 'Kanit', sans-serif;">
+                <button id="nextBtn" style="padding: 10px 20px; font-size: 18px; background-color: #FF69B4; color: white; border: none; border-radius: 10px; cursor: pointer;">
                     ไปดูความลับหน้าถัดไปกัน! 👉
                 </button>
             </div>
@@ -189,12 +197,12 @@ elif st.session_state.step == 6:
             
             <div style="position: relative; height: 150px; margin-top: 30px;">
                 <button onclick="alert('เย้🎉 ฝากเนื้อฝากตัวด้วยนะคุณแฟน')" 
-                        style="padding: 15px 40px; font-size: 22px; background-color: #4CAF50; color: white; border: none; border-radius: 12px; cursor: pointer; font-family: 'Kanit', sans-serif;">
+                        style="padding: 15px 40px; font-size: 22px; background-color: #4CAF50; color: white; border: none; border-radius: 12px; cursor: pointer;">
                     ตกลง
                 </button>
                 
                 <button id="noBtn" 
-                        style="padding: 15px 40px; font-size: 22px; background-color: #f44336; color: white; border: none; border-radius: 12px; position: absolute; left: 60%; font-family: 'Kanit', sans-serif;">
+                        style="padding: 15px 40px; font-size: 22px; background-color: #f44336; color: white; border: none; border-radius: 12px; position: absolute; left: 60%;">
                     ปฏิเสธ
                 </button>
             </div>
@@ -213,7 +221,7 @@ elif st.session_state.step == 6:
         // ฟังก์ชันสำหรับเปิดหน้าดอกไม้
         function showFlowers() {{
             flowerContent.style.display = "block";
-            manualNextBtn.style.display = "none"; // ซ่อนปุ่มไปต่อเมื่อกดแล้ว
+            manualNextBtn.style.display = "none";
         }}
 
         // เมื่อวิดีโอเล่นจบ ให้โชว์ดอกไม้อัตโนมัติ (ถ้าเบราว์เซอร์รองรับ)
@@ -238,5 +246,4 @@ elif st.session_state.step == 6:
     </script>
     """
     
-    # ปรับความสูง iframe เผื่อพื้นที่ให้ปุ่มและเนื้อหาด้านล่าง
     components.html(html_code, height=900)
