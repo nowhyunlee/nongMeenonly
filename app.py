@@ -123,7 +123,7 @@ elif st.session_state.step == 5:
 
     if l1 and l2 and l3:
         st.markdown("<h2 style='text-align: center; color: #FFD700;'>🌟 เซอร์ไพรส์! 🌟</h2>", unsafe_allow_html=True)
-        st.markdown("<h3 style='text-align: center;'>ศิลปินบนเวทีไม่ใช่ RIIZE แต่เป็น 'คุณหนาว' เองครับ!</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='text-align: center;'>ศิลปินบนเวทีไม่ใช่ RIIZE แต่เป็น 'คุณหนาว' เอง!</h3>", unsafe_allow_html=True)
         
         st.write("---")
         st.write("พร้อมจะเข้าสู่ช่วงโชว์สุดท้ายของคอนเสิร์ตนี้หรือยัง?")
@@ -138,7 +138,7 @@ elif st.session_state.step == 6:
     st.markdown("<h2 class='title-text'>🎬 Encore</h2>", unsafe_allow_html=True)
     
     # ⚠️ อย่าลืมนำลิงก์คลิปวิดีโอของคุณมาใส่ตรงตัวแปรนี้ (ต้องเป็นลิงก์ไฟล์ .mp4)
-    video_url = "https://drive.google.com/file/d/1MHEY7kSkTueNrGwfqMU2VlgsfUznqGPN/view?usp=sharing" 
+    video_url = "https://github.com/nowhyunlee/nongMeenonly/raw/refs/heads/main/805564644.391194.mp4" 
     
     html_code = f"""
     <div style="font-family: 'Kanit', sans-serif; text-align: center; color: #333;">
